@@ -152,6 +152,28 @@ function clearAllOrders() {
   }
 }
 
+// 結帳成功提示狀態與函式
+const checkoutNotice = ref(null)
+
+function checkoutOrders() {
+  if (orders.value.length === 0) return
+
+  const summary = {
+    cups: totalCups.value,
+    amount: totalAmount.value,
+    isFreeShipping: totalAmount.value >= 200
+  }
+
+  // 清空購物車並顯示結帳成功提示
+  orders.value = []
+  checkoutNotice.value = summary
+
+  // 4 秒後自動隱藏提示（也可手動按關閉）
+  setTimeout(() => {
+    checkoutNotice.value = null
+  }, 4000)
+}
+
 // 6. computed() 計算篩選清單、總杯數、總金額
 const filteredOrders = computed(() =>
   orders.value.filter((o) => {
@@ -348,6 +370,24 @@ watch(
 
         <!-- 右側：Uber Eats 風格購物車清單 -->
         <div id="cart-section" class="col-lg-5">
+        <!-- 結帳成功提示框 -->
+          <div
+            v-if="checkoutNotice"
+            class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm mb-3"
+            role="alert"
+          >
+            <div class="fw-bold">🎉 結帳成功！感謝您的訂購</div>
+            <div class="small mt-1">
+              本次共結帳 <strong>{{ checkoutNotice.cups }}</strong> 杯，總金額
+              <strong>NT$ {{ checkoutNotice.amount }}</strong>
+              <span v-if="checkoutNotice.isFreeShipping">（已享免運優惠）</span>
+            </div>
+            <button
+              type="button"
+              class="btn-close"
+              @click="checkoutNotice = null"
+            ></button>
+          </div>
           <!-- 滿 200 免運進度卡 (:class 動態高亮) -->
           <div
             class="card border-0 shadow-sm rounded-4 mb-3 p-3 transition-all"
@@ -443,6 +483,17 @@ watch(
                     ✕
                   </button>
                 </div>
+              </div>
+              <!-- 結帳按鈕區（有商品時才顯示） -->
+              <div v-if="orders.length > 0" class="mt-3 pt-3 border-top">
+                <button
+                  type="button"
+                  class="btn btn-sky w-100 py-2 rounded-pill fw-bold shadow-sm d-flex justify-content-between align-items-center px-4"
+                  @click="checkoutOrders"
+                >
+                  <span>💳 立即結帳</span>
+                  <span>NT$ {{ totalAmount }}</span>
+                </button>
               </div>
             </div>
           </div>
