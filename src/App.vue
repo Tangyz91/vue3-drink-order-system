@@ -7,37 +7,37 @@ const menuItems = [
     name: '招牌珍珠奶茶',
     price: 55,
     tag: '經典人氣',
-    img: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=400&q=80'
+    img: '/images/boba tea.jpg'
   },
   {
     name: '海鹽芝士青茶',
     price: 50,
     tag: '夏日推薦',
-    img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=400&q=80'
+    img: '/images/cheess foam tea.jpg'
   },
   {
     name: '翡翠檸檬綠茶',
     price: 50,
     tag: '酸甜解膩',
-    img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80'
+    img: '/images/iced oolong tea.jpg'
   },
   {
-    name: '熟成紅茶拿鐵',
+    name: 'Oreo香濃奶昔',
     price: 65,
     tag: '濃醇鮮奶',
-    img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=80'
+    img: '/images/Orec milkshake.jpg'
   },
   {
     name: '冰萃百香雙響',
     price: 60,
     tag: '果香滿分',
-    img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=400&q=80'
+    img: '/images/fruit iced tea.jpg'
   },
   {
-    name: '黑糖波霸鮮奶',
+    name: '草莓波霸鮮奶',
     price: 70,
-    tag: '手炒黑糖',
-    img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400&q=80'
+    tag: '鮮採莓果',
+    img: '/images/berry boba tea.jpg'
   }
 ]
 
@@ -497,7 +497,8 @@ watch(
   background-color: #f0f9ff;
 }
 .drink-img {
-  height: 115px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
 }
 .preview-thumb {
