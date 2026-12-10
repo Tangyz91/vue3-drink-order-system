@@ -3,8 +3,8 @@
 Week 10 網頁程式設計實作作業（使用 pnpm + Vite + Vue 3 SFC + Bootstrap 5.3 開發）。
 
 ## 📸 網頁畫面預覽
-<img width="1896" height="872" alt="螢幕擷取畫面 2026-12-10 225030" src="https://github.com/user-attachments/assets/0fd1dfd3-7e0a-43b3-8c77-7d2b953c1472" />
-<img width="1895" height="832" alt="螢幕擷取畫面 2026-12-10 225053" src="https://github.com/user-attachments/assets/5a35d76e-8b11-4b07-9121-0ccb2bc677f1" />
+<img width="1890" height="841" alt="image" src="https://github.com/user-attachments/assets/5ac5e824-1751-4220-a1d1-872265ff7ed5" />
+<img width="1892" height="723" alt="image" src="https://github.com/user-attachments/assets/7200a98a-aefd-4649-a4f3-d063160562be" />
 
 ## ✨ 實作功能亮點
 * **基本核心功能**：表單雙向綁定（`v-model` 含 `.trim` 與 `.number`）、動態清單渲染（`v-for` + `:key`）、無訂單空狀態提示（`v-if`）、滿 200 元免運高亮（`:class`）、即時計算總杯數與總金額（`computed`）、自動同步存檔至 `localStorage`（`watch` 深度監聽）。
