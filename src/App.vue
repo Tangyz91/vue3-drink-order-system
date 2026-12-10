@@ -13,7 +13,7 @@ const menuItems = [
     name: '海鹽芝士青茶',
     price: 50,
     tag: '夏日推薦',
-    img: '/images/cheess foam tea.jpg'
+    img: '/images/cheese foam tea.jpg'
   },
   {
     name: '翡翠檸檬綠茶',
